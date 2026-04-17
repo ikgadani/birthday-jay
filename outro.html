@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You 💙 ♔</title>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .outro-container {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(176, 224, 230, 0.95));
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(13, 38, 61, 0.3),
+                        0 0 0 3px var(--light-blue);
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+            animation: slideInUp 0.7s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .outro-content h1 {
+            font-size: 3rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .love-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--blue);
+            margin: 30px 0;
+            font-weight: 500;
+        }
+
+        .special-message {
+            background: linear-gradient(135deg, var(--light-blue), var(--sky-blue));
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid var(--dark-blue);
+            box-shadow: 0 8px 20px rgba(13, 38, 61, 0.2);
+        }
+
+        .special-message p {
+            font-size: 1.3rem;
+            color: var(--dark-blue);
+            margin: 10px 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .emoji-celebration {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .chess-pieces {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            letter-spacing: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .final-text {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .chess-border {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chess-border::before,
+        .chess-border::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                #f0d9b5 0px,
+                #f0d9b5 20px,
+                #6d4c41 20px,
+                #6d4c41 40px
+            );
+        }
+
+        .chess-border::before {
+            top: 0;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .chess-border::after {
+            bottom: 0;
+            border-radius: 0 0 30px 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="music-control">
+        <button class="music-toggle" title="Toggle Music">🎵</button>
+    </div>
+
+    <div class="page-container">
+        <div class="outro-container chess-border">
+            <div class="outro-content">
+                <h1>💙</h1>
+                
+                <div class="emoji-celebration">✨ 🎉 ✨</div>
+
+                <div class="special-message">
+                    <p>I love you till my last breath and Beyond.</p>
+                    <p>You know why?</p>
+                    <p style="font-size: 1.5rem; margin-top: 15px;">You iz the best! 💙</p>
+                </div>
+
+                <p class="love-message">
+                    Happy Birthday to the person who makes every moment magical, 
+                    who challenges me like a chess opponent but loves me like no one else could.
+                </p>
+
+                <div class="chess-pieces">♔ ♕ ♖ ♗ ♘ ♙</div>
+
+                <p style="font-size: 1.1rem; color: var(--dark-blue); margin-top: 20px; font-weight: 600;">
+                    Thank you for always being who you are, and always letting me be who I am. 👑
+                </p>
+
+                <p class="final-text">
+                    This special day is yours. Enjoy every moment, celebrate yourself, 
+                    and know that you are truly, deeply, and completely loved.
+                </p>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="goToGame()">← Back to Game</button>
+                    <button class="btn btn-primary" onclick="celebrateMore()">Celebrate More! 🎉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        function goToGame() {
+            navigateToPage('game.html');
+        }
+
+        function celebrateMore() {
+            createConfetti(200);
+            setTimeout(() => {
+                alert('🎉 Wishing you the happiest of birthdays, Jay! 💙\n\nYou are loved endlessly!');
+            }, 1000);
+        }
+
+        // Trigger celebration on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                createConfetti(100);
+            }, 500);
+        });
+    </script>
+</body>
+</html>

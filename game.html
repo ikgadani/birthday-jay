@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love's Chess Match 💙 ♔</title>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .game-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(176, 224, 230, 0.9));
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(13, 38, 61, 0.3);
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .game-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .game-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .game-header .famous-game {
+            font-size: 0.85rem;
+            color: var(--blue);
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .chess-board-wrapper {
+            border-radius: 10px;
+            padding: 12px;
+            background: linear-gradient(145deg, #5d3a1a, #8b6914);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+            margin: 20px auto;
+            display: inline-block;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .board-labels-wrapper {
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            grid-template-rows: 1fr 24px;
+            gap: 0;
+        }
+
+        .rank-labels {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            font-family: 'Georgia', serif;
+        }
+
+        .file-labels {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            font-family: 'Georgia', serif;
+            grid-column: 2;
+        }
+
+        .chess-board {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 2px solid #3a2210;
+            border-radius: 3px;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            gap: 0;
+            cursor: pointer;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15), 0 0 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .square {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        .square.light { background: #f0d9b5; }
+        .square.dark { background: #b58863; }
+        .square:hover { filter: brightness(1.08); }
+        .square.selected { background: #f6f669 !important; }
+        .square.selected.dark { background: #baca2b !important; }
+
+        .square.valid-move::after {
+            content: '';
+            position: absolute;
+            width: 30%;
+            height: 30%;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.18);
+            pointer-events: none;
+        }
+
+        .square.valid-move.has-piece::after {
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            background: transparent;
+            border: 4px solid rgba(0, 0, 0, 0.18);
+        }
+
+        .square.last-move-from { background: #cdd26a !important; }
+        .square.last-move-from.dark { background: #aaa23a !important; }
+        .square.last-move-to { background: #f6f669 !important; }
+        .square.last-move-to.dark { background: #baca2b !important; }
+
+        .piece-img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.25));
+            transition: transform 0.1s ease;
+        }
+
+        .square:hover .piece-img { transform: scale(1.05); }
+
+        .game-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-status {
+            font-size: 1.1rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .move-count {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .puzzle-hint {
+            background: #E8F4F8;
+            border-left: 4px solid var(--light-blue);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: var(--dark-blue);
+            font-size: 0.95rem;
+        }
+
+        .puzzle-hint .history-note {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .move-history {
+            background: #f8f8f8;
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #444;
+            max-height: 80px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-control">
+        <button class="music-toggle" title="Toggle Music">🎵</button>
+    </div>
+
+    <div class="page-container">
+        <div class="game-container">
+            <div class="game-header">
+                <h1>Chess Puzzle 💙 ♔</h1>
+                <p>Play as Frank Marshall (Black) and find the winning combination!</p>
+                <p class="famous-game">Levitsky vs Marshall, Breslau 1912 — "The Gold Coins Game"</p>
+            </div>
+
+            <div class="puzzle-hint">
+                💡 <strong>Puzzle:</strong> It's Black to move. Find the 3-move combination that ends with one of the most brilliant moves in chess history — a move so stunning the audience reportedly showered the board with gold coins!
+                <div class="history-note">
+                    Position after White's 21. Re5. You are Marshall — build your attack!
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="chess-board-wrapper">
+                    <div class="board-labels-wrapper">
+                        <div class="rank-labels">
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                        </div>
+                        <div class="chess-board" id="chessBoard"></div>
+                        <div style="width:24px"></div>
+                        <div class="file-labels">
+                            <span>h</span><span>g</span><span>f</span><span>e</span><span>d</span><span>c</span><span>b</span><span>a</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="game-status" id="gameStatus">Black to move — Build the attack!</div>
+                <div class="move-count" id="moveCount">Levitsky vs Marshall, 1912</div>
+                <div class="move-history" id="moveHistory"></div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-secondary" onclick="goBackToCard()">← Back to Card</button>
+                <button class="btn btn-secondary" onclick="showHint()">💡 Hint</button>
+                <button class="btn btn-primary" onclick="newGame()">Reset Puzzle</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        const PIECE_IMAGES = {
+            'wK': 'https://lichess1.org/assets/piece/cburnett/wK.svg',
+            'wQ': 'https://lichess1.org/assets/piece/cburnett/wQ.svg',
+            'wR': 'https://lichess1.org/assets/piece/cburnett/wR.svg',
+            'wB': 'https://lichess1.org/assets/piece/cburnett/wB.svg',
+            'wN': 'https://lichess1.org/assets/piece/cburnett/wN.svg',
+            'wP': 'https://lichess1.org/assets/piece/cburnett/wP.svg',
+            'bK': 'https://lichess1.org/assets/piece/cburnett/bK.svg',
+            'bQ': 'https://lichess1.org/assets/piece/cburnett/bQ.svg',
+            'bR': 'https://lichess1.org/assets/piece/cburnett/bR.svg',
+            'bB': 'https://lichess1.org/assets/piece/cburnett/bB.svg',
+            'bN': 'https://lichess1.org/assets/piece/cburnett/bN.svg',
+            'bP': 'https://lichess1.org/assets/piece/cburnett/bP.svg'
+        };
+
+        let game = new Chess();
+        let selectedSquare = null;
+        let gameOverFlag = false;
+        let lastMoveFrom = null;
+        let lastMoveTo = null;
+        let moveHistoryList = [];
+        let hintLevel = 0;
+        let blackMoveCount = 0;
+
+        // Position after 21. Re5 — three Black moves before the famous Qg3!!
+        // Solution: 21...Rh6! 22. Qg5 Rxh3! 23. Rc5 Qg3!!
+        const PUZZLE_FEN = '5rk1/pp4pp/4pr2/4R2Q/3n4/2q4B/P1P2PPP/5RK1 b - - 4 21';
+
+        // Historical White responses (what Levitsky actually played)
+        const HISTORICAL_WHITE_RESPONSES = {
+            'Rh6': 'Qg5',
+            'Rxh3': 'Rc5',
+        };
+
+        function setupPuzzle() {
+            game = new Chess(PUZZLE_FEN);
+            lastMoveFrom = null;
+            lastMoveTo = null;
+            moveHistoryList = [];
+            hintLevel = 0;
+            blackMoveCount = 0;
+        }
+
+        function getPieceImageKey(piece) {
+            return (piece.color === 'w' ? 'w' : 'b') + piece.type.toUpperCase();
+        }
+
+        function initBoard() {
+            const board = document.getElementById('chessBoard');
+            board.innerHTML = '';
+            const pieces = game.board();
+
+            for (let row = 7; row >= 0; row--) {
+                for (let col = 7; col >= 0; col--) {
+                    const square = document.createElement('div');
+                    const isLight = (row + col) % 2 === 0;
+                    const squareName = String.fromCharCode(97 + col) + (8 - row);
+                    square.className = `square ${isLight ? 'light' : 'dark'}`;
+                    square.id = `square-${squareName}`;
+                    square.dataset.square = squareName;
+
+                    if (lastMoveFrom === squareName) square.classList.add('last-move-from');
+                    if (lastMoveTo === squareName) square.classList.add('last-move-to');
+
+                    const piece = pieces[row][col];
+                    if (piece) {
+                        const img = document.createElement('img');
+                        img.src = PIECE_IMAGES[getPieceImageKey(piece)];
+                        img.className = 'piece-img';
+                        img.alt = `${piece.color === 'w' ? 'White' : 'Black'} ${piece.type}`;
+                        img.draggable = false;
+                        square.appendChild(img);
+                        square.classList.add('has-piece');
+                        if (piece.color === game.turn()) square.style.cursor = 'pointer';
+                    }
+
+                    square.addEventListener('click', handleSquareClick);
+                    board.appendChild(square);
+                }
+            }
+            updateMoveHistory();
+        }
+
+        function handleSquareClick(e) {
+            if (gameOverFlag || game.turn() !== 'b') return;
+            const target = e.currentTarget;
+            const square = target.dataset.square;
+            if (!square) return;
+
+            if (!selectedSquare) {
+                const piece = game.get(square);
+                if (piece && piece.color === 'b') {
+                    selectedSquare = square;
+                    target.classList.add('selected');
+                    showValidMoves(square);
+                }
+            } else {
+                if (selectedSquare === square) {
+                    clearSelection();
+                } else {
+                    const piece = game.get(square);
+                    if (piece && piece.color === 'b') {
+                        clearSelection();
+                        selectedSquare = square;
+                        target.classList.add('selected');
+                        showValidMoves(square);
+                    } else {
+                        makePlayerMove(selectedSquare, square);
+                    }
+                }
+            }
+        }
+
+        function showValidMoves(square) {
+            game.moves({ square, verbose: true }).forEach(move => {
+                const sq = document.getElementById(`square-${move.to}`);
+                if (sq) sq.classList.add('valid-move');
+            });
+        }
+
+        function clearSelection() {
+            document.querySelectorAll('.square').forEach(s => s.classList.remove('selected', 'valid-move'));
+            selectedSquare = null;
+        }
+
+        function makePlayerMove(from, to) {
+            const result = game.move({ from, to, promotion: 'q' });
+            if (!result) { clearSelection(); return; }
+
+            lastMoveFrom = from;
+            lastMoveTo = to;
+            moveHistoryList.push(result.san);
+            blackMoveCount++;
+            clearSelection();
+            initBoard();
+
+            // Celebrate the key moves
+            if (blackMoveCount === 1 && result.san === 'Rh6') {
+                document.getElementById('gameStatus').textContent = '♟️ Rh6! Attacking the queen and bishop!';
+            } else if (blackMoveCount === 2 && result.san === 'Rxh3') {
+                document.getElementById('gameStatus').textContent = '🔥 Rxh3! The bishop falls! The attack builds...';
+                createConfetti(30);
+            } else if (blackMoveCount === 3 && result.san === 'Qg3') {
+                document.getElementById('gameStatus').textContent = '🌟✨ Qg3!! THE GOLD COINS MOVE! Legendary!! ✨🌟';
+                document.getElementById('moveCount').textContent = 'Puzzle solved — just like Marshall!';
+                createConfetti(200);
+                gameOverFlag = true;
+                setTimeout(() => {
+                    createConfetti(150);
+                    setTimeout(() => navigateToPage('outro.html'), 2500);
+                }, 2000);
+                return;
+            }
+
+            if (game.in_checkmate()) {
+                setTimeout(() => {
+                    createConfetti(200);
+                    document.getElementById('gameStatus').textContent = '🎉 CHECKMATE! You played like Marshall! 🎉';
+                    document.getElementById('moveCount').textContent = 'Puzzle solved brilliantly!';
+                    gameOverFlag = true;
+                    setTimeout(() => { createConfetti(150); setTimeout(() => navigateToPage('outro.html'), 2500); }, 2000);
+                }, 500);
+                return;
+            }
+
+            if (game.in_stalemate() || game.in_draw()) {
+                document.getElementById('gameStatus').textContent = 'Stalemate — reset and try again!';
+                gameOverFlag = true;
+                return;
+            }
+
+            const statusEl = document.getElementById('gameStatus');
+            if (!statusEl.textContent.includes('Qg3')) {
+                statusEl.textContent = 'White is thinking...';
+            }
+            setTimeout(makeAIMove, 1000);
+        }
+
+        function makeAIMove() {
+            const moves = game.moves({ verbose: true });
+            if (moves.length === 0) {
+                if (game.in_check()) {
+                    createConfetti(200);
+                    document.getElementById('gameStatus').textContent = '🎉 CHECKMATE! Brilliant! 🎉';
+                    document.getElementById('moveCount').textContent = 'Puzzle solved — just like Marshall!';
+                    gameOverFlag = true;
+                    setTimeout(() => navigateToPage('outro.html'), 2500);
+                }
+                return;
+            }
+
+            let chosenMove = null;
+            const lastBlackMove = moveHistoryList.length > 0 ? moveHistoryList[moveHistoryList.length - 1] : null;
+
+            // Play the historical response if available
+            if (lastBlackMove && HISTORICAL_WHITE_RESPONSES[lastBlackMove]) {
+                chosenMove = moves.find(m => m.san === HISTORICAL_WHITE_RESPONSES[lastBlackMove]);
+            }
+
+            // After Qg3!! — White captures (all lose, that's the beauty)
+            if (!chosenMove && lastBlackMove === 'Qg3') {
+                chosenMove = moves.find(m => m.san === 'hxg3')
+                          || moves.find(m => m.san === 'fxg3')
+                          || moves.find(m => m.san === 'Qxg3');
+            }
+
+            // Fallback AI
+            if (!chosenMove) {
+                let bestMove = null;
+                let bestScore = -Infinity;
+                for (let move of moves) {
+                    let score = 0;
+                    game.move(move);
+                    if (game.in_checkmate()) score = -10000;
+                    if (game.in_check()) score -= 50;
+                    game.undo();
+                    if (move.captured) {
+                        const vals = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+                        score += (vals[move.captured] || 0) * 10;
+                    }
+                    if (move.piece === 'k') score -= 5;
+                    score += Math.random() * 3;
+                    if (score > bestScore) { bestScore = score; bestMove = move; }
+                }
+                chosenMove = bestMove || moves[Math.floor(Math.random() * moves.length)];
+            }
+
+            const result = game.move(chosenMove);
+            lastMoveFrom = chosenMove.from;
+            lastMoveTo = chosenMove.to;
+            moveHistoryList.push(result.san);
+            initBoard();
+
+            if (game.in_checkmate()) {
+                document.getElementById('gameStatus').textContent = 'White checkmated you — try a different approach!';
+                gameOverFlag = true;
+                setTimeout(() => newGame(), 3000);
+                return;
+            }
+
+            if (game.in_stalemate() || game.in_draw()) {
+                document.getElementById('gameStatus').textContent = 'Draw — reset and try again!';
+                gameOverFlag = true;
+                return;
+            }
+
+            if (blackMoveCount === 1) {
+                document.getElementById('gameStatus').textContent = 'Your turn — the bishop on h3 looks vulnerable...';
+            } else if (blackMoveCount === 2) {
+                document.getElementById('gameStatus').textContent = 'Your turn — find the legendary finishing move!';
+            } else {
+                document.getElementById('gameStatus').textContent = 'Your turn — finish the combination!';
+            }
+        }
+
+        function updateMoveHistory() {
+            const el = document.getElementById('moveHistory');
+            if (moveHistoryList.length === 0) { el.textContent = 'No moves yet...'; return; }
+            let text = '';
+            for (let i = 0; i < moveHistoryList.length; i += 2) {
+                const moveNum = Math.floor(i / 2) + 21;
+                text += `${moveNum}. `;
+                if (i === 0) text += '... ';
+                text += moveHistoryList[i] + ' ';
+                if (i + 1 < moveHistoryList.length) text += moveHistoryList[i + 1] + ' ';
+            }
+            el.textContent = text.trim();
+        }
+
+        function showHint() {
+            hintLevel++;
+            const statusEl = document.getElementById('gameStatus');
+            if (blackMoveCount === 0) {
+                if (hintLevel === 1) statusEl.textContent = '💡 Look at the White bishop on h3 — can you attack it?';
+                else if (hintLevel === 2) statusEl.textContent = '💡 Your rook on f6 can swing over to attack h3...';
+                else statusEl.textContent = '💡 Play Rh6! — it attacks both the queen and bishop.';
+            } else if (blackMoveCount === 1) {
+                if (hintLevel <= 2) statusEl.textContent = '💡 The bishop on h3 is hanging. Take it!';
+                else statusEl.textContent = '💡 Play Rxh3! — capture the bishop.';
+            } else if (blackMoveCount === 2) {
+                if (hintLevel === 1) statusEl.textContent = '💡 Where can the queen go that attacks EVERYTHING?';
+                else if (hintLevel === 2) statusEl.textContent = '💡 The queen move is so brilliant every capture loses for White!';
+                else statusEl.textContent = '💡 Play Qg3!! — hxg3 Ne2#, fxg3 Ne2+ Rxf1#, Qxg3 Ne2+ wins!';
+            } else {
+                statusEl.textContent = '💡 Look for checks to finish the combination!';
+            }
+        }
+
+        function newGame() {
+            setupPuzzle();
+            selectedSquare = null;
+            gameOverFlag = false;
+            document.getElementById('gameStatus').textContent = 'Black to move — Build the attack!';
+            document.getElementById('moveCount').textContent = 'Levitsky vs Marshall, 1912';
+            initBoard();
+        }
+
+        function goBackToCard() {
+            navigateToPage('card.html');
+        }
+
+        setupPuzzle();
+        initBoard();
+    </script>
+</body>
+</html>

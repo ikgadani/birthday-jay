@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jay! 💙 ♔</title>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .intro-container {
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(176, 224, 230, 0.9));
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(13, 38, 61, 0.3),
+                        0 0 0 3px var(--light-blue);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .intro-content {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .intro-content h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--dark-blue), var(--light-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .intro-content p {
+            font-size: 1.3rem;
+            color: var(--dark-blue);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .intro-emoji {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .reveal-button {
+            margin-top: 40px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(45, 90, 140, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 25px rgba(45, 90, 140, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .chess-border {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chess-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: repeating-linear-gradient(
+                90deg,
+                #f0d9b5 0px,
+                #f0d9b5 15px,
+                #6d4c41 15px,
+                #6d4c41 30px
+            );
+            border-radius: 30px 30px 0 0;
+        }
+
+        .chess-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: repeating-linear-gradient(
+                90deg,
+                #f0d9b5 0px,
+                #f0d9b5 15px,
+                #6d4c41 15px,
+                #6d4c41 30px
+            );
+            border-radius: 0 0 30px 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="music-control">
+        <button class="music-toggle" title="Toggle Music">🎵</button>
+    </div>
+    
+    <div class="page-container">
+        <div class="intro-container chess-border">
+            <div class="intro-content">
+                <div class="intro-emoji">♔</div>
+                <h1>Happy Birthday Jay!</h1>
+                <p>I made something special for you...</p>
+                <p style="font-size: 1rem; color: #666; margin-top: 20px;">
+                    Click below to open your surprise 💙
+                </p>
+                <button class="btn btn-primary reveal-button" onclick="revealSurprise()">
+                    Open Gift 🎁
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        function revealSurprise() {
+            createConfetti(30);
+            navigateToPage('card.html');
+        }
+    </script>
+</body>
+</html>

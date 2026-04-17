@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Birthday Card 💙 ♔</title>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .card {
+            background: linear-gradient(to bottom, var(--sky-blue), var(--white));
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow),
+                        0 0 0 2px var(--light-blue);
+            animation: cardBounce 0.6s ease-out;
+            position: relative;
+            max-width: 700px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--chess-white) 0px,
+                var(--chess-white) 30px,
+                var(--chess-black) 30px,
+                var(--chess-black) 60px
+            );
+            border-radius: 20px 20px 0 0;
+        }
+
+        @keyframes cardBounce {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed var(--light-blue);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--dark-blue), var(--light-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--blue);
+            font-style: italic;
+        }
+
+        .message-section {
+            margin-bottom: 30px;
+        }
+
+        .message-box {
+            background: white;
+            border-left: 5px solid var(--blue);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .highlight {
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .surprise-section {
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .surprise-btn {
+            margin-top: 20px;
+        }
+
+        .closing {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--light-blue);
+            color: var(--dark-blue);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="music-control">
+        <button class="music-toggle" title="Toggle Music">🎵</button>
+    </div>
+
+    <div class="page-container">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="title">♔ Happy Birthday Jay! ♔</h1>
+                <p class="subtitle">Your special day, your move</p>
+            </div>
+
+            <div class="message-section">
+                <div class="message-box">
+                    <p class="message-text">
+                        Happiest birthday to my "You iz the bcoz!!" kind of love.
+                        Your kindness, humor, and warmth light up every room you enter. 
+                        Just be as amazing as you are every day (even in your 30s 😉). 
+                        Here's to your almost 30 birthday!! 👀🥳 
+                        <span class="highlight">Happy Birthday to an extraordinary person! 💙</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="surprise-section">
+                <h2 style="color: var(--blue); margin-bottom: 20px;">✨ Want to play a special game? ✨</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    I made a chess puzzle that you admire so much (Hint: Gold Coins). Solve it and unlock your final surprise! 🎮
+                </p>
+                <button class="btn btn-primary" onclick="startChessAdventure()">
+                    Play the Puzzle ♟️
+                </button>
+            </div>
+
+            <div class="closing">
+                <p style="font-size: 1.1rem; margin-bottom: 10px;">
+                    No matter what, you make every day special. 💙
+                </p>
+                <div style="font-size: 1.3rem; margin-top: 15px;">♔ ♕ ♖ ♗ ♘ ♙</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+                <button class="btn btn-primary" onclick="skipToOutro()">Skip to Finale →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+        function startChessAdventure() {
+            createConfetti(20);
+            navigateToPage('game.html');
+        }
+
+        function skipToOutro() {
+            navigateToPage('outro.html');
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>
